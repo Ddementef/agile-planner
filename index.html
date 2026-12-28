@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202821">
+  <title>Ритм — личный планировщик</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Навигация">
+    <a class="brand" href="./" aria-label="Ритм, главная"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Ритм</a>
+    <div class="workspace">Личное пространство</div>
+    <a class="section-link" href="#board" aria-current="page"><span class="board-icon" aria-hidden="true"></span>Доска задач</a>
+    <div class="side-footer"><span aria-hidden="true"></span>Данные в этом браузере</div>
+  </aside>
+
+  <main>
+    <header class="page-header">
+      <div>
+        <h1>Доска задач</h1>
+        <p>Планируйте спринты и отслеживайте работу.</p>
+      </div>
+      <button class="primary" type="button" id="new-task"><span aria-hidden="true">+</span> Новая задача</button>
+    </header>
+
+    <section class="summary" aria-label="Сводка по выбранному спринту">
+      <div class="metric"><span>Всего задач</span><strong id="total-count">0</strong></div>
+      <div class="metric"><span>В работе</span><strong id="active-count">0</strong></div>
+      <div class="metric progress-box">
+        <div><span>Готово</span><strong id="progress-value">0%</strong></div>
+        <progress id="progress-bar" value="0" max="100" aria-label="Процент выполненных задач"></progress>
+        <small id="points">0 из 0 баллов</small>
+      </div>
+    </section>
+
+    <div class="toolbar" aria-label="Фильтры задач">
+      <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="query" type="search" placeholder="Поиск по задачам" aria-label="Поиск по задачам"></label>
+      <label class="filter"><span>Спринт</span><select id="sprint-filter" aria-label="Фильтр по спринту"><option value="">Все спринты</option></select></label>
+    </div>
+
+    <p id="notice" role="status" hidden></p>
+    <div id="board" class="board" aria-label="Колонки доски" tabindex="-1"></div>
+  </main>
+
+  <dialog id="task-dialog">
+    <form id="task-form">
+      <div class="dialog-heading">
+        <h2 id="editor-title">Новая задача</h2>
+        <button type="button" class="icon-button" id="close-editor" aria-label="Закрыть">×</button>
+      </div>
+      <label>Название<input name="title" maxlength="120" required autofocus></label>
+      <label>Описание<textarea name="description" rows="3" maxlength="1000"></textarea></label>
+      <div class="form-grid">
+        <label>Состояние<select name="status"><option value="backlog">Бэклог</option><option value="active">В работе</option><option value="done">Готово</option></select></label>
+        <label>Приоритет<select name="priority"><option value="normal">Обычный</option><option value="high">Высокий</option><option value="low">Низкий</option></select></label>
+        <label>Спринт<input name="sprint" maxlength="60" list="sprint-options" placeholder="Без спринта"></label>
+        <label>Срок<input name="deadline" type="date"></label>
+        <label>Оценка, баллы<input name="points" type="number" min="0" max="100" step="1" value="0" required></label>
+      </div>
+      <datalist id="sprint-options"></datalist>
+      <div class="dialog-actions">
+        <button type="button" class="danger" id="delete-task" hidden>Удалить</button>
+        <span class="delete-confirmation" id="delete-confirmation" hidden>Удалить задачу?</span>
+        <button type="button" class="secondary" id="cancel-editor">Отмена</button>
+        <button class="primary" type="submit" id="save-task">Сохранить</button>
+      </div>
+      <p id="editor-error" role="alert" hidden></p>
+    </form>
+  </dialog>
+</body>
+</html>
